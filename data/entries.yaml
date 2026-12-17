@@ -1,0 +1,14 @@
+- name: 喵喵岛
+  developer: 赵康毅
+  author_en: Kangyi Zhao
+  cover: img/entries/cat-isles.jpg
+  award: 游点灵 AI 游戏创作金奖
+  award_en: Gold Award · Youdianling AI Game Creation
+  url: ""
+- name: 烛照归途
+  developer: 赵康毅
+  author_en: Kangyi Zhao
+  cover: img/entries/candle.jpg
+  award: AIGCC 全球 AI 游戏创作大赛季军
+  award_en: Third Place · AIGCC Global AI Game Creation Competition
+  url: play/candle/

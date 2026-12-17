@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- UNITY_OFFLINE_PACKAGER_V1 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>烛照归途</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101218;color:#edf0f7;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center}main{width:min(1100px,100%);padding:18px}#stage{position:relative;background:#000;aspect-ratio:16/10;max-height:85vh;overflow:hidden}canvas{display:block;width:100%;height:100%;outline:none}#loading{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;background:#101218}#bar{height:5px;width:min(320px,70%);background:#343a47;border-radius:10px;overflow:hidden}#fill{height:100%;width:0;background:#a8b4ff;transition:width .15s}#status{color:#a6afc2}footer{display:flex;align-items:center;gap:16px;padding:14px 0;color:#b9c1d2}footer span{flex:1}button{color:#e2e7f5;background:#282f3e;border:1px solid #454f64;border-radius:6px;padding:7px 14px;cursor:pointer}#error{display:none;position:absolute;inset:0;background:#25191d;padding:30px;overflow:auto;white-space:pre-wrap;line-height:1.7;color:#ffc5cb}#stage:fullscreen{width:100vw;height:100vh;max-height:none;aspect-ratio:auto}#stage:fullscreen canvas{object-fit:contain}
+</style></head><body><main><div id="stage"><canvas id="unity-canvas" width="960" height="600" tabindex="0"></canvas><div id="loading"><strong>烛照归途</strong><div id="bar"><div id="fill"></div></div><div id="status">正在加载游戏资源（约 111 MB）…</div></div><div id="error"></div></div><footer><span>烛照归途</span><button id="fullscreen" disabled>全屏</button></footer></main>
+<script src="runtime/MainGameV4Pub.loader.js"></script><script>
+const canvas = document.getElementById('unity-canvas');
+const config = {"companyName":"DefaultCompany","productName":"烛照归途","productVersion":"2.0","streamingAssetsUrl":"StreamingAssets"};
+config.dataUrl = "runtime/MainGameV4Pub.data";
+config.codeUrl = "runtime/MainGameV4Pub.wasm";
+config.frameworkUrl = "runtime/MainGameV4Pub.framework.js";
+config.fullscreenElementID = 'stage';
+config.showBanner = (message, type) => { if(type === 'error') fail(message); else console.warn(message); };
+function fail(error) {
+  document.getElementById('loading').style.display = 'none';
+  const panel = document.getElementById('error');
+  panel.textContent = '游戏加载失败\n\n' + (error.message || error) + '\n\n请刷新重试，或使用新版 Chrome、Edge 或 Firefox。';
+  panel.style.display = 'block';
+}
+createUnityInstance(canvas, config, progress => {
+  document.getElementById('fill').style.width = (100 * progress) + '%';
+  document.getElementById('status').textContent = progress < .9 ? '正在加载游戏资源 · ' + Math.floor(progress * 100) + '%' : '正在启动游戏…';
+}).then(instance => {
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('fullscreen').disabled = false;
+  document.getElementById('fullscreen').onclick = () => instance.SetFullscreen(1);
+  canvas.focus();
+}).catch(fail);
+</script></body></html>

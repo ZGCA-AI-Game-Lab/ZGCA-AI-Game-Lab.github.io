@@ -168,3 +168,29 @@ html[lang=en] .hero-copy h1 { font-size:min(4.45vw,78px) }
   .wechat-code { right:12px }
   .channels a { font-size:12px; gap:5px }
 }
+
+/* Competition entries sit above the searchable mini-game catalog. */
+.arcade h2 { margin:0 0 20px; font-size:24px }
+.arcade h2::before { content:""; display:inline-block; width:6px; height:.85em; background:var(--game-amber); margin-right:12px }
+.entry-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; margin:0 5px 50px 0 }
+.arcade .contest-game {
+  background:white; border:2px solid #191b20; box-shadow:5px 5px #191b20;
+  color:#191b20; text-decoration:none; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+.arcade a.contest-game:is(:hover,:focus-visible) { transform:translateY(-3px); box-shadow:5px 5px var(--game-amber); opacity:1 }
+.arcade .contest-game img { width:100%; aspect-ratio:16/9; object-fit:cover; margin:0; border-radius:0 }
+.contest-info,.contest-award { display:flex; align-items:center; gap:10px; padding:0 20px }
+.contest-info { justify-content:space-between; margin:18px 0 12px }
+.contest-info h3 { font-size:24px; margin:0; line-height:1.3 }
+.contest-info span { font-size:15px; color:#555 }
+.contest-info b,.contest-info small { padding:8px 14px; font-size:14px; line-height:1.5; white-space:nowrap }
+.contest-info b { background:var(--game-amber) }
+.contest-info small { background:#f1f1ef }
+.contest-award { font-size:15px; font-weight:600; margin-bottom:20px }
+.contest-award svg { color:#926100; flex:none }
+@media(max-width:740px) {
+  .entry-grid { grid-template-columns:1fr; margin-bottom:38px }
+  .contest-info,.contest-award { padding:0 12px }
+  .contest-info h3 { font-size:21px }
+  .contest-award { font-size:14px; gap:6px }
+}
