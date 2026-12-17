@@ -4,7 +4,8 @@
   cover: img/entries/cat-isles.jpg
   award: 游点灵 AI 游戏创作金奖
   award_en: Gold Award · Youdianling AI Game Creation
-  url: ""
+  url: "https://craft.qq.com/search?keyword=喵喵岛"
+  platform: true
 - name: 烛照归途
   developer: 赵康毅
   author_en: Kangyi Zhao
@@ -12,3 +13,19 @@
   award: AIGCC 全球 AI 游戏创作大赛季军
   award_en: Third Place · AIGCC Global AI Game Creation Competition
   url: play/candle/
+- name: 影窗记 · 皮影古戏台
+  developer: 马楚昱
+  author_en: Chuyu Ma
+  cover: img/entries/yingchuangji.webp
+  award: 游点灵 AI 游戏创作金奖
+  award_en: Gold Award · Youdianling AI Game Creation
+  url: https://game.machuyu.cn/yingchuangji
+  caption: 影窗记
+- name: 城市荣耀 · KPL传奇之路
+  developer: 马楚昱
+  author_en: Chuyu Ma
+  cover: img/entries/kpl.webp
+  award: 腾讯云黑客松华北区第一、全球二等奖
+  award_en: Tencent Cloud Hackathon · North China Winner, Global Second Prize
+  url: https://game.machuyu.cn/kpl-glory/
+  caption: 城市荣耀

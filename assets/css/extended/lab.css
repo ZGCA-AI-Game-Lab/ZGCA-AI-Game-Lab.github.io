@@ -181,16 +181,28 @@ html[lang=en] .hero-copy h1 { font-size:min(4.45vw,78px) }
 .arcade .contest-game img { width:100%; aspect-ratio:16/9; object-fit:cover; margin:0; border-radius:0 }
 .contest-info,.contest-award { display:flex; align-items:center; gap:10px; padding:0 20px }
 .contest-info { justify-content:space-between; margin:18px 0 12px }
-.contest-info h3 { font-size:24px; margin:0; line-height:1.3 }
+.contest-info h3 { font-size:clamp(18px,1.75vw,24px); margin:0; line-height:1.3 }
 .contest-info span { font-size:15px; color:#555 }
 .contest-info b,.contest-info small { padding:8px 14px; font-size:14px; line-height:1.5; white-space:nowrap }
 .contest-info b { background:var(--game-amber) }
-.contest-info small { background:#f1f1ef }
+.contest-action { text-align:center }
+.contest-action b { display:block }
+.contest-action small { display:block; font-size:12px; padding:4px 0 0 }
+.contest-cover { position:relative }
+.contest-cover span {
+  position:absolute; inset:0; display:grid; place-items:center; color:#432116;
+  font:900 clamp(32px,4vw,54px)/1.2 "STKaiti","KaiTi",serif; letter-spacing:.1em;
+}
+.contest-cover img[src$="kpl.webp"] + span {
+  color:white; font-family:"PingFang SC",sans-serif; font-style:italic;
+  text-shadow:0 2px 6px #000,0 0 14px #1262cc; align-items:end; padding-bottom:9%;
+}
 .contest-award { font-size:15px; font-weight:600; margin-bottom:20px }
 .contest-award svg { color:#926100; flex:none }
 @media(max-width:740px) {
   .entry-grid { grid-template-columns:1fr; margin-bottom:38px }
   .contest-info,.contest-award { padding:0 12px }
-  .contest-info h3 { font-size:21px }
+  .contest-info h3 { font-size:18px }
+  .contest-info b { padding:7px 9px; font-size:13px }
   .contest-award { font-size:14px; gap:6px }
 }

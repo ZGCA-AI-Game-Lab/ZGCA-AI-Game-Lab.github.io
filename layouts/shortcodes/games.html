@@ -5,18 +5,24 @@
     <h2>{{ if $en }}Competition Games{{ else }}参赛作品{{ end }}</h2>
     <div class="entry-grid">
       {{ range site.Data.entries }}
-        {{ if .url }}<a class="contest-game" href="{{ .url | relURL }}" target="_blank" rel="noopener noreferrer">{{ else }}<article class="contest-game">{{ end }}
-          <img src="{{ .cover | relURL }}" alt="">
+        <a class="contest-game" href="{{ .url | relURL }}" target="_blank" rel="noopener noreferrer">
+          <div class="contest-cover">
+            <img src="{{ .cover | relURL }}" alt="">
+            {{ with .caption }}<span aria-hidden="true">{{ . }}</span>{{ end }}
+          </div>
           <div class="contest-info">
             <div><h3>{{ .name }}</h3><span>{{ if $en }}{{ .author_en }}{{ else }}{{ .developer }}{{ end }}</span></div>
-            {{ if .url }}<b>▶ {{ if $en }}Play{{ else }}立即试玩{{ end }}</b>
-            {{ else }}<small>{{ if $en }}Coming soon{{ else }}试玩待开放{{ end }}</small>{{ end }}
+            {{ if .platform }}
+              <div class="contest-action"><b>{{ if $en }}Youdianling{{ else }}前往游点灵{{ end }} ↗</b>
+                <small>{{ if $en }}Login may be required{{ else }}可能需要登录{{ end }}</small>
+              </div>
+            {{ else }}<b>▶ {{ if $en }}Play{{ else }}立即试玩{{ end }}</b>{{ end }}
           </div>
           <div class="contest-award">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2q0 6 5 6m11-6h4q0 6-5 6m-5 4v6m-5 0h10"/></svg>
             {{ if $en }}{{ .award_en }}{{ else }}{{ .award }}{{ end }}
           </div>
-        {{ if .url }}</a>{{ else }}</article>{{ end }}
+        </a>
       {{ end }}
     </div>
   </section>
