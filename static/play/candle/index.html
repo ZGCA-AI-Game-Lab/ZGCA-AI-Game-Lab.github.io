@@ -7,8 +7,6 @@
 <script src="runtime/MainGameV4Pub.loader.js"></script><script>
 const canvas = document.getElementById('unity-canvas');
 const config = {"companyName":"DefaultCompany","productName":"烛照归途","productVersion":"2.0","streamingAssetsUrl":"StreamingAssets"};
-config.dataUrl = "runtime/MainGameV4Pub.data";
-config.codeUrl = "runtime/MainGameV4Pub.wasm";
 config.frameworkUrl = "runtime/MainGameV4Pub.framework.js";
 config.fullscreenElementID = 'stage';
 config.showBanner = (message, type) => { if(type === 'error') fail(message); else console.warn(message); };
@@ -18,10 +16,49 @@ function fail(error) {
   panel.textContent = '游戏加载失败\n\n' + (error.message || error) + '\n\n请刷新重试，或使用新版 Chrome、Edge 或 Firefox。';
   panel.style.display = 'block';
 }
-createUnityInstance(canvas, config, progress => {
+async function download() {
+  const response = await fetch('runtime/assets.json');
+  if (!response.ok) throw Error('无法读取资源清单');
+  const assets = await response.json();
+  const total = assets.reduce((sum, asset) => sum + asset.size, 0);
+  let received = 0;
+  const queue = assets.flatMap(asset => asset.chunks);
+  const parts = new Map();
+  async function worker() {
+    while (queue.length) {
+      const url = queue.shift();
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const res = await fetch(url);
+          if (!res.ok) throw Error('资源下载失败 ' + res.status);
+          const bytes = await res.arrayBuffer();
+          parts.set(url, bytes);
+          received += bytes.byteLength;
+          updateProgress(.9 * received / total);
+          break;
+        } catch (err) {
+          if (attempt === 2) throw err;
+          await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));
+        }
+      }
+    }
+  }
+  await Promise.all(Array.from({length: 6}, worker));
+  for (const asset of assets) {
+    const compressed = new Blob(asset.chunks.map(url => parts.get(url)));
+    const stream = compressed.stream().pipeThrough(new DecompressionStream('gzip'));
+    const blob = await new Response(stream, {headers: {'Content-Type':asset.type}}).blob();
+    config[asset.key] = URL.createObjectURL(blob);
+  }
+}
+function updateProgress(progress) {
   document.getElementById('fill').style.width = (100 * progress) + '%';
   document.getElementById('status').textContent = progress < .9 ? '正在加载游戏资源 · ' + Math.floor(progress * 100) + '%' : '正在启动游戏…';
-}).then(instance => {
+}
+download().then(() => createUnityInstance(canvas, config, p => updateProgress(.9 + p * .1)))
+.then(instance => {
+  URL.revokeObjectURL(config.dataUrl);
+  URL.revokeObjectURL(config.codeUrl);
   document.getElementById('loading').style.display = 'none';
   document.getElementById('fullscreen').disabled = false;
   document.getElementById('fullscreen').onclick = () => instance.SetFullscreen(1);

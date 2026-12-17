@@ -1,0 +1,55 @@
+[
+  {
+    "key": "dataUrl",
+    "type": "application/octet-stream",
+    "chunks": [
+      "runtime/data-b0568a6d838a7076.bin",
+      "runtime/data-5e47cd96310acb48.bin",
+      "runtime/data-7a24b01e54d455cb.bin",
+      "runtime/data-208e8286da9ae9a9.bin",
+      "runtime/data-f9dabcfe2c3774a2.bin",
+      "runtime/data-813c46d0cba04c3b.bin",
+      "runtime/data-ff701c8d090a923c.bin",
+      "runtime/data-bcdd00f1941608b5.bin",
+      "runtime/data-b832f1103071e1cb.bin",
+      "runtime/data-bb161a0b59557899.bin",
+      "runtime/data-051c938348b2ec8d.bin",
+      "runtime/data-7e112002a223b84b.bin",
+      "runtime/data-3e55e935ccda9568.bin",
+      "runtime/data-332123db24d1b9c8.bin",
+      "runtime/data-865a03ce8e462eea.bin",
+      "runtime/data-d369ca93ad950f8c.bin",
+      "runtime/data-1b6a148537cf2cab.bin",
+      "runtime/data-c224869ba4134807.bin",
+      "runtime/data-c693d9fc26bee020.bin",
+      "runtime/data-238750250603dcad.bin",
+      "runtime/data-0782cbb27728195d.bin",
+      "runtime/data-32094814ce82f70e.bin",
+      "runtime/data-3afbe4d7a07af937.bin",
+      "runtime/data-0a009cde9d6a591d.bin",
+      "runtime/data-c2ac4ef905d445a5.bin",
+      "runtime/data-541101e54fe824a9.bin",
+      "runtime/data-a9fc6f741a65fb53.bin",
+      "runtime/data-4722774781a88951.bin",
+      "runtime/data-db1ccbc4da9109b5.bin",
+      "runtime/data-89a9fa012bb252a1.bin",
+      "runtime/data-ac78983a43db0999.bin",
+      "runtime/data-8c64d4e57bdc412a.bin",
+      "runtime/data-48af983c660b26c6.bin",
+      "runtime/data-b2164b01e1cb2cd3.bin"
+    ],
+    "size": 69737849
+  },
+  {
+    "key": "codeUrl",
+    "type": "application/wasm",
+    "chunks": [
+      "runtime/wasm-a8ce31116b366f03.bin",
+      "runtime/wasm-f1f52a56116456e7.bin",
+      "runtime/wasm-495f025d995d499e.bin",
+      "runtime/wasm-3d25cf979b67610d.bin",
+      "runtime/wasm-8e2895cd4ab305ca.bin"
+    ],
+    "size": 10097048
+  }
+]
