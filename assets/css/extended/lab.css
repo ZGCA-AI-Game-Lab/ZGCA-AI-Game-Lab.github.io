@@ -183,11 +183,8 @@ html[lang=en] .hero-copy h1 { font-size:min(4.45vw,78px) }
 .contest-info { justify-content:space-between; margin:18px 0 12px }
 .contest-info h3 { font-size:clamp(18px,1.75vw,24px); margin:0; line-height:1.3 }
 .contest-info span { font-size:15px; color:#555 }
-.contest-info b,.contest-info small { padding:8px 14px; font-size:14px; line-height:1.5; white-space:nowrap }
+.contest-info b { padding:8px 14px; font-size:14px; line-height:1.5; white-space:nowrap }
 .contest-info b { background:var(--game-amber) }
-.contest-action { text-align:center }
-.contest-action b { display:block }
-.contest-action small { display:block; font-size:12px; padding:4px 0 0 }
 .contest-cover { position:relative }
 .contest-cover span {
   position:absolute; inset:0; display:grid; place-items:center; color:#432116;

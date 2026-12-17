@@ -12,11 +12,7 @@
           </div>
           <div class="contest-info">
             <div><h3>{{ .name }}</h3><span>{{ if $en }}{{ .author_en }}{{ else }}{{ .developer }}{{ end }}</span></div>
-            {{ if .platform }}
-              <div class="contest-action"><b>{{ if $en }}Youdianling{{ else }}前往游点灵{{ end }} ↗</b>
-                <small>{{ if $en }}Login may be required{{ else }}可能需要登录{{ end }}</small>
-              </div>
-            {{ else }}<b>▶ {{ if $en }}Play{{ else }}立即试玩{{ end }}</b>{{ end }}
+            <b>▶ {{ if $en }}Play{{ else }}立即试玩{{ end }}</b>
           </div>
           <div class="contest-award">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2q0 6 5 6m11-6h4q0 6-5 6m-5 4v6m-5 0h10"/></svg>
