@@ -2,7 +2,7 @@
 title: "Learning How to Remember: A Meta-Cognitive Management Method for Structured and Transferable Agent Memory"
 venue: "ACL 2026"
 authors: "Sirui Liang, Pengfei Cao, Jian Zhao, Wenhao Teng, Xiangwen Liao, Jun Zhao, Kang Liu"
-weight: 8
+weight: 14
 hideMeta: true
 announced: "2026-04-06"
 ---

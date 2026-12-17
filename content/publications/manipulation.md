@@ -2,7 +2,7 @@
 title: "Synergizing Multi-Turn Chain-of-Thought Reasoning and Reinforcement Fine-Tuning for Detecting and Grounding Multi-Modal Manipulation"
 venue: "ACM MM 2026"
 authors: "Saijie Hou, Yuan Liu, Zikang Li, Saihui Hou, Jian Zhao, Zhaofeng He"
-weight: 5
+weight: 10
 hideMeta: true
 ---
 

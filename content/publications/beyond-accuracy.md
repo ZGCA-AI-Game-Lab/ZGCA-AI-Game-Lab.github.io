@@ -2,7 +2,7 @@
 title: "Beyond Accuracy: Evaluating Grounded Visual Evidence in Thinking with Images"
 venue: "EMNLP 2026"
 authors: "Xuzhao Li, Xuchen Li, Renjie Pi, Shiyu Hu, Jian Zhao, Jiahui Gao"
-weight: 1
+weight: 6
 hideMeta: true
 ---
 

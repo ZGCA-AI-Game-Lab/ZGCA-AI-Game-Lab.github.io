@@ -2,7 +2,7 @@
 title: "Bias-Restrained Prefix Representation Finetuning for Mathematical Reasoning"
 venue: "AAAI 2026"
 authors: "Sirui Liang, Pengfei Cao, Jian Zhao, Cong Huang, Jun Zhao, Kang Liu"
-weight: 11
+weight: 17
 hideMeta: true
 paper: "https://arxiv.org/abs/2511.10707"
 code: "https://github.com/LiangThree/BREP"

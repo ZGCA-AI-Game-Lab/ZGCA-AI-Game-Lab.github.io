@@ -2,7 +2,7 @@
 title: "After the Attacker Leaves: Benchmarking Carryover Attacks on LLM Agents"
 venue: "EMNLP 2026"
 authors: "Zhiyue Xu, Xukai Wang, Zhiyuan Huang, Mingjie Zhan, Jian Zhao, Xu-Yao Zhang"
-weight: 3
+weight: 8
 hideMeta: true
 ---
 
