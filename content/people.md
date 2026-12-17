@@ -1,10 +1,11 @@
 ---
-title: ""
+title: "成员"
+hideMeta: true
 layout: "people"
 summary: people
 ---
 
-### Faculty
+### 教师
 
 {{< director_member name="Jian Zhao" role="Assistant Professor" image="jian_zhao.png" academic="https://jianzhao-zgci.github.io" >}}
 赵鉴现任北京中关村学院助理教授，博士生导师，中关村人工智能研究院研究员，2018年获中国科学技术大学工学学士学位，2023年获该校工学博士学位，其博士毕业论文获得2024年度中国智能体与多智能体系统优秀博士论文提名奖（全国仅5人）。目前已在NeurIPS、ICML、ICLR等国际顶尖学术会议和期刊上发表论文40余篇。曾获得第一届腾讯全球开悟多智能体强化学习大赛冠军（奖金25万），RLChina 智能体挑战赛2021夏季赛冠军，2022春季赛冠军等学术竞赛奖项。作为项目负责人主导腾讯、网易等产业合作项目。
@@ -16,7 +17,7 @@ summary: people
 
 
 
-### PhD Students
+### 博士生
 
 {{< lab_members_grid cols="5" >}}
 

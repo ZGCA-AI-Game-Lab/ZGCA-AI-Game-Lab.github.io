@@ -7,7 +7,7 @@
     <div class="hero-game-gallery" aria-label="Try our games">
       <div class="hero-game-gallery__stack">
         <div class="hero-game-gallery__item is-active" data-index="0">
-          <a href="https://gallery.liruochen.cn/" target="_blank" rel="noopener noreferrer">
+          <a href="{{ "games/" | relLangURL }}">
             <img src="{{ "img/show/tryourgames.jpg" | relURL }}" alt="Try our games — 智游镜游戏展厅">
           </a>
           <span>{{ i18n "hero_gallery_games" }}</span>
@@ -51,7 +51,7 @@
         </span>
       </h1>
       <p class="hero-subtitle">
-        {{ i18n "hero_subtitle_prefix" }} <a class="hero-affiliation-link" href="https://www.bza.edu.cn/" target="_blank" rel="noopener noreferrer">{{ i18n "hero_subtitle_org" }}</a>{{ if eq .Lang "en" }}&nbsp;{{ end }}{{ i18n "hero_subtitle_suffix" }}
+        {{ i18n "hero_subtitle_prefix" }} <a class="hero-affiliation-link" href="https://www.bza.edu.cn/" >{{ i18n "hero_subtitle_org" }}</a>{{ if eq .Lang "en" }}&nbsp;{{ end }}{{ i18n "hero_subtitle_suffix" }}
       </p>
       <div class="hero-actions hero-actions--single" aria-label="Primary links">
         <a class="hero-action hero-action--join" href="{{ "contact/" | relLangURL }}">{{ i18n "hero_join" }} <span aria-hidden="true">↗</span></a>
@@ -62,7 +62,7 @@
   {{ range .Site.Pages }}
     {{ if eq .Type "home" }} <!-- This checks if the page is of type "home" -->
         <article class="post-single home-cinematic-content">
-            <div class="post-content">
+            <div class="lab-overview">
               {{ .Content }}
             </div>
         </article>

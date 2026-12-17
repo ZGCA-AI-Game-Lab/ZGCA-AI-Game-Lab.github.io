@@ -1,1 +1,13 @@
-<script src="/js/filter.js"></script>
+{{ define "main" }}
+{{ $en := eq .Lang "en" }}
+<h1 class="post-title">{{ .Title }}</h1>
+{{ range .RegularPages.ByWeight }}
+<article class="paper-row">
+  <div><strong>{{ .Params.venue }}</strong>
+    {{ with .Params.announced }}<small>{{ if $en }}Announced{{ else }}录用公告{{ end }} <time datetime="{{ . }}">{{ . }}</time></small>{{ end }}
+  </div>
+  <div><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2><p>{{ .Params.authors }}</p></div>
+  <a class="lab-link" href="{{ .RelPermalink }}">{{ if $en }}Overview{{ else }}论文介绍{{ end }} ↗</a>
+</article>
+{{ end }}
+{{ end }}

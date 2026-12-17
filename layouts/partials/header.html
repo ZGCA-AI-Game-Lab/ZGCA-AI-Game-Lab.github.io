@@ -8,13 +8,15 @@
 
         {{- $currentPage := . }}
         <ul id="menu">
+            {{- $labels := dict "home" "主页" "publications" "发表" "teaching" "教学" "games" "游戏作品" "people" "成员" "contact" "加入我们" }}
             {{- range site.Menus.main }}
-            {{- $menuPath := .URL | replaceRE "^/aigame-lab/" "" | replaceRE "^/" "" -}}
+            {{- $label := cond (eq site.Language.Lang "zh") (index $labels .Identifier) .Name -}}
+            {{- $menuPath := cond (eq .Identifier "home") "" (printf "%s/" .Identifier) -}}
             {{- $menuURL := printf "%s%s" site.Home.RelPermalink $menuPath -}}
-            {{- $isActive := eq $menuURL $currentPage.RelPermalink }}
+            {{- $isActive := or (eq $menuURL $currentPage.RelPermalink) (and (eq .Identifier "publications") (eq $currentPage.Section "publications")) }}
             <li>
-                <a href="{{ $menuURL }}" title="{{ .Title | default .Name }}"{{ if $isActive }} class="active" aria-current="page"{{ end }}>
-                    {{- .Pre }}{{ .Name }}{{ .Post -}}
+                <a href="{{ $menuURL }}" title="{{ $label }}"{{ if $isActive }} class="active" aria-current="page"{{ end }}>
+                    {{- .Pre }}{{ $label }}{{ .Post -}}
                 </a>
             </li>
             {{- end }}

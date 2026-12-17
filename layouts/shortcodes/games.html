@@ -1,0 +1,21 @@
+{{ $en := eq site.Language.Lang "en" }}
+{{ $labels := cond $en (dict "all" "All" "p" "Puzzle" "a" "Action" "s" "Strategy & Sim" "r" "Story") (dict "all" "全部" "p" "休闲益智" "a" "动作街机" "s" "策略模拟" "r" "剧情互动") }}
+<div class="arcade">
+  <div class="game-tools">
+    {{ range slice "all" "p" "a" "s" "r" }}<button type="button" data-filter="{{ . }}" aria-pressed="{{ eq . "all" }}">{{ index $labels . }}</button>{{ end }}
+    {{ $hint := cond $en "Search games or creators" "搜索游戏或作者" }}
+    <input type="search" aria-label="{{ $hint }}" placeholder="{{ $hint }}">
+  </div>
+  <p aria-live="polite"><span id="game-count">{{ len site.Data.games }}</span> {{ if $en }}games{{ else }}款游戏{{ end }} · <a href="https://gallery.liruochen.cn/">{{ if $en }}Game gallery{{ else }}智游镜展厅{{ end }} ↗</a></p>
+  <div class="game-grid">
+    {{ range site.Data.games }}
+    <a href="{{ .url }}/" target="_blank" rel="noopener noreferrer" data-kind="{{ .category }}">
+      <div><img loading="lazy" src="https://gallery.liruochen.cn/{{ .image }}" alt=""><span aria-hidden="true">▶</span></div>
+      <strong>{{ .name }}</strong>
+      <small>{{ .developer }} · {{ index $labels .category }}</small>
+    </a>
+    {{ end }}
+  </div>
+  <div hidden id="no-games">{{ if $en }}No matches. Try another title or category.{{ else }}没有找到匹配的游戏，试试其他名称或分类。{{ end }}</div>
+</div>
+<script src="{{ "js/arcade.js" | relURL }}" defer></script>

@@ -1,0 +1,13 @@
+{{ define "main" }}
+{{ $en := eq .Lang "en" }}
+<article class="paper-detail">
+  <a class="lab-link" href="{{ .Parent.RelPermalink }}">← {{ .Parent.Title }}</a>
+  <p>{{ .Params.venue }} {{ with .Params.announced }}· {{ if $en }}Announced{{ else }}录用公告{{ end }} {{ . }}{{ end }}</p>
+  <h1>{{ .Title }}</h1>
+  <p>{{ .Params.authors }}</p>
+  <h2>{{ if $en }}Overview{{ else }}论文介绍{{ end }}</h2>
+  {{ .Content }}
+  {{ with .Params.paper }}<a class="lab-link" href="{{ . }}">{{ if $en }}Paper{{ else }}阅读原文{{ end }} ↗</a>{{ end }}
+  {{ with .Params.code }}<a class="lab-link" href="{{ . }}">GitHub ↗</a>{{ end }}
+</article>
+{{ end }}

@@ -1,0 +1,52 @@
+groups:
+  - zh: 游戏数据组
+    en: Game Data
+    intro: 分析玩家行为，构建游戏智能体评测数据集。
+    description: We study player behavior and build datasets for evaluating game agents.
+  - zh: 游戏工具组
+    en: Game Tools
+    intro: 开发辅助游戏创作、内容生成与自动化测试的 AI 工具。
+    description: We build AI tools for game creation, content generation and automated testing.
+  - zh: 游戏产品组
+    en: Game Products
+    intro: 把新的交互方式做成可玩的原型，探索 AI 原生玩法。
+    description: We turn new interactions into playable prototypes and explore AI-native mechanics.
+  - zh: 前沿技术组
+    en: Frontier Research
+    intro: 研究强化学习、多模态理解与多智能体决策。
+    description: We investigate reinforcement learning, multimodal understanding and multi-agent decisions.
+social:
+  - zh: B站
+    id: bilibili
+    video: https://www.bilibili.com/video/BV123HyzuEJy/
+    en: Bilibili
+    url: ""
+  - zh: 小红书
+    id: rednote
+    news: /news/260529_王者电竞经理
+    en: Xiaohongshu
+    url: ""
+  - zh: 微信公众号
+    id: wechat
+    en: WeChat
+    name: 智游镜
+    url: https://mp.weixin.qq.com/s/v4xG3SgZRoKmXWiZEx740w
+    qr: img/QRcode.jpg
+partners:
+  - {zh: 腾讯天美工作室群, en: TiMi Studio Group, icon: timi, url: "https://www.timi.qq.com/"}
+  - {zh: 腾讯魔方工作室群, en: MoreFun Studios, icon: morefun, url: "https://morefun.qq.com/"}
+  - {zh: 腾讯游戏学堂, en: Tencent Institute of Games, icon: instituteofgames, url: "https://gameinstitute.qq.com/"}
+  - {zh: 网易, en: NetEase, icon: netease, url: "https://www.netease.com/"}
+  - {zh: 途游, en: Tuyoo, icon: tuyoo, url: "http://www.tuyoo.com/"}
+  - {zh: 游卡, en: YOKA, icon: yoka, url: "https://www.yokagames.com/"}
+  - {zh: 米哈游, en: miHoYo, icon: mihoyo, url: "https://www.mihoyo.com/"}
+  - {zh: 鹰角, en: Hypergryph, icon: hypergryph, format: svg, url: "https://www.hypergryph.com/"}
+courses:
+  - zh: AI游戏制作实践
+    en: AI Game Development Lab
+    slides: []
+    work: []
+  - zh: 强化学习实战
+    en: Practical Reinforcement Learning
+    slides: []
+    work: []

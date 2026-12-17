@@ -1,24 +1,34 @@
 ---
-title: ""
+title: "Join us"
+hideMeta: true
 layout: "contact"
 summary: contact
 ---
 
-
 {{< justify >}}
 
-Currently recruiting new members to join our group! We are looking for students who are positive, curious, and easy to work with. Bonus points if you:
-1. A lively interest in life beyond research.
-2. Genuine enthusiasm for games, with strong competitive gaming experience.
-3. Have experience designing or developing games
+We are recruiting new members for the AI & Game Lab. We welcome students who bring a positive outlook to their work and enjoy collaborating and playing games with their peers.
 
-AI expertise is not strictly required. What interests us more is your taste, creativity, and understanding of games. If you are interested, feel free to reach out to current group members for a referral, or send your CV directly to me at jianzhao@zgci.ac.cn .
+We are particularly interested in students with strengths in any of the following areas.
 
-Please keep your CV focused on experiences that genuinely reflect who you are; your gaming background, creative projects, or thoughts on games are often more useful to us than standard certificates. In your email, tell us about a game you love and how you think AI could make it more interesting, or describe a game you would like to create yourself.
+1. **Academic research.** You can secure an internship independently with a leading AI team such as Tencent Hunyuan or ByteDance Seed and help fellow students develop their research into published papers.
+2. **Game art and development.** You have a passion for games and hands-on experience creating them. You can produce work that wins awards in game competitions and bring a game to market.
+3. **Competitive gaming.** You have experience as a paid gaming partner, livestreamer, or professional player. You can help fellow students and faculty improve their play and advance in ranked competition.
 
-We welcome applicants for the 2027 cohort. Prospective 2028 PhD students are also welcome, and I may be able to recommend suitable candidates for the 2027 summer program or connect them with faculty at collaborating universities.
+Our lab already has considerable expertise in AI, so we especially encourage applications from game creators and competitive players.
 
-Above all, we hope you will enjoy your time in the group, do meaningful research, graduate smoothly, and find a career you are happy with.
+### How to apply
 
+Please ask a current lab member to forward your CV to me. If you are unable to reach a member of the lab, you can email me directly at [jianzhao@zgci.ac.cn](mailto:jianzhao@zgci.ac.cn).
+
+Focus your CV on your experience with games. Your rank in *Honor of Kings* and your analysis of its gameplay tell me more about your interests than unrelated credentials such as mathematical modeling awards or CET-4 and CET-6 scores.
+
+In your email, describe your favorite game and explain how recent advances in AI could enhance specific aspects of it. Alternatively, outline an original game you would like to design from scratch.
+
+### PhD opportunities
+
+Very few PhD places remain for the 2027 intake. I have already received many inquiries about the 2028 intake and continue to welcome prospective applicants. I can recommend candidates for the 2027 summer program and help them connect with faculty at our partner universities.
+
+We hope you enjoy your graduate studies with us, progress smoothly through your PhD, and find a career you value.
 
 {{< /justify >}}

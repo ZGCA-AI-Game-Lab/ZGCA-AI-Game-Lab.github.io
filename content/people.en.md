@@ -1,5 +1,6 @@
 ---
-title: ""
+title: "Members"
+hideMeta: true
 layout: "people"
 summary: people
 ---

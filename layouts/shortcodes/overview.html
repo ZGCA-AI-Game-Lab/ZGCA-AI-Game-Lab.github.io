@@ -1,0 +1,60 @@
+{{ $lang := site.Language.Lang }}
+{{ $en := eq $lang "en" }}
+<section>
+  <h2>{{ if $en }}Lab structure{{ else }}课题组架构{{ end }}</h2>
+  <div class="org-grid">
+    {{ range $i,$g := site.Data.lab.groups }}
+    <div><b>0{{ add $i 1 }}</b><h3>{{ index $g $lang }}</h3><p>{{ if $en }}{{ .description }}{{ else }}{{ .intro }}{{ end }}</p></div>
+    {{ end }}
+  </div>
+  <div class="duties">
+    <h3 id="duties-title">{{ if $en }}AI & Game Lab{{ else }}AI+游戏课题组{{ end }}</h3>
+    <ul aria-labelledby="duties-title">
+      {{ $icons := slice "M2 9l10-5 10 5-10 5L2 9Zm4 2v6q6 5 12 0v-6m4-2v7" "M9 3h6m-5 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8" "M10 13a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2m2 6a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l2-2" "M3 9h5l11-5v16L8 15H3V9Zm5 0v6m-3 0 2 6h3l-2-6m14-5v4" }}
+      {{ range $i,$label := cond $en (slice "Teaching" "Research" "Industry partnerships" "Public outreach") (slice "教学" "科研" "企业合作" "对外宣传") }}
+        <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{{ index $icons $i }}"/></svg>{{ $label }}</li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+<section class="follow-strip">
+  <div>
+    <h2>{{ if $en }}Follow us{{ else }}关注我们{{ end }}</h2>
+    <p>{{ if $en }}Discover our latest research, game demos and development stories.{{ else }}在智游镜看游戏实机演示，了解我们的研究和开发故事。{{ end }}</p>
+    <div class="channels">
+      {{ range site.Data.lab.social }}
+        {{ if eq .id "wechat" }}
+          <a href="{{ .url }}">
+            <svg viewBox="0 0 32 28" aria-hidden="true"><path fill="currentColor" d="M12 1C5 1 0 5 0 11c0 3 2 6 5 8l-1 4 5-3 3 1C9 14 15 7 23 8 22 4 18 1 12 1Z"/><path fill="currentColor" d="M22 9c6 0 10 4 10 8 0 3-1 5-4 7l1 3-4-2-3 1c-6 0-10-4-10-9s5-8 10-8Z"/><g fill="#202124"><circle cx="8" cy="8" r="1.5"/><circle cx="16" cy="8" r="1.5"/><circle cx="19" cy="16" r="1.3"/><circle cx="26" cy="16" r="1.3"/></g></svg>
+            {{ if $en }}WeChat{{ else }}微信公众号{{ end }} ↗
+          </a>
+        {{ else if eq .id "bilibili" }}
+          <a href="{{ .url | default .video }}">
+            <svg viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><rect x="2" y="6" width="24" height="18" rx="5"/><path d="M8 1.5 12 6m8-4.5L16 6M9 13v4m10-4v4"/></svg>
+            {{ if .url }}{{ index . $lang }}{{ else if $en }}Bilibili demo{{ else }}B站视频{{ end }} ↗
+          </a>
+        {{ else }}
+          {{ $href := .url }}
+          {{ if not $href }}{{ with site.GetPage .news }}{{ $href = .RelPermalink }}{{ end }}{{ end }}
+          <a href="{{ $href }}"><span aria-hidden="true">小红书</span>
+            {{ if .url }}{{ index . $lang }}{{ else if $en }}Beta news{{ else }}小红书内测动态{{ end }} ↗
+          </a>
+        {{ end }}
+      {{ end }}
+    </div>
+  </div>
+  {{ range site.Data.lab.social }}{{ with .qr }}
+    <a class="wechat-code" href="{{ . | relURL }}"><img width="134" height="134" src="{{ . | relURL }}" alt="{{ if $en }}WeChat QR code{{ else }}智游镜公众号二维码{{ end }}">
+      {{ if $en }}Scan for WeChat{{ else }}扫码关注智游镜{{ end }}</a>
+  {{ end }}{{ end }}
+</section>
+<section class="partners">
+  <h2>{{ if $en }}Partners{{ else }}合作伙伴{{ end }}</h2>
+  <div class="lab-partners">
+    {{ range site.Data.lab.partners }}
+      <a href="{{ .url }}" title="{{ index . $lang }}">
+        <img class="brand-{{ .icon }}" src="{{ printf "icons/%s.%s" .icon (.format | default "png") | relURL }}" alt="{{ index . $lang }}">
+      </a>
+    {{ end }}
+  </div>
+</section>

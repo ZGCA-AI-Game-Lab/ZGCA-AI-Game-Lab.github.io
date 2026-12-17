@@ -1,0 +1,13 @@
+{{ $lang := site.Language.Lang }}
+{{ $en := eq $lang "en" }}
+{{ range $i,$course := site.Data.lab.courses }}
+<section class="lab-course">
+  <h2><b>0{{ add $i 1 }}</b> {{ index . $lang }}</h2>
+  <div>{{ range slice "slides" "work" }}
+    <div><h3>{{ if eq . "slides" }}{{ if $en }}Slides{{ else }}课件 PPT{{ end }}{{ else }}{{ if $en }}Student projects{{ else }}学生作业{{ end }}{{ end }}</h3>
+    {{ range index $course . }}<a class="lab-link" href="{{ .url | relURL }}">{{ index . $lang }} ↗</a>
+    {{ else }}<small>{{ if $en }}No materials published yet{{ else }}暂无公开资料{{ end }}</small>{{ end }}
+    </div>
+  {{ end }}</div>
+</section>
+{{ end }}

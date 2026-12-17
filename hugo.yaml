@@ -50,32 +50,34 @@ params:
   label:
     icon: "img/HAOAILAB_trimmed.jpg"
   assets:
+    apple_touch_icon: favicon-32x32.png
+    safari_pinned_tab: favicon.svg
     css:
       - "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
 
 menu:
   main:
-    - identifier: Home
-      name: HOME
+    - identifier: home
+      name: Home
       url: /
       weight: 10
-    - identifier: News
-      name: NEWS
-      url: /news/
-      weight: 20
-    - identifier: Projects
-      name: PROJECT
-      url: /projects/  
-      weight: 30  
-    - identifier: Publications
-      name: PUBLICATION
+    - identifier: publications
+      name: Publications
       url: /publications/
+      weight: 20
+    - identifier: teaching
+      name: Teaching
+      url: /teaching/
+      weight: 30
+    - identifier: games
+      name: Games
+      url: /games/
       weight: 40
-    - identifier: Members
-      name: MEMBER
+    - identifier: people
+      name: Members
       url: /people/
       weight: 50
-    - identifier: Join us
-      name: JOIN US
+    - identifier: contact
+      name: Join us
       url: /contact/
       weight: 60
