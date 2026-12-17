@@ -2,7 +2,7 @@
 title: "Search Environment Agent for Efficient Deep Search Reinforcement Learning"
 venue: "ICLR 2027"
 authors: "Kun Luo, Zheng Liu, Chaofan Li, Shuqi Lu, Sirui Liang, Zijun Dou, Jian Zhao, Siqi Bao, Jun Zhao, Kang Liu"
-weight: 4
+weight: 2
 hideMeta: true
 ---
 

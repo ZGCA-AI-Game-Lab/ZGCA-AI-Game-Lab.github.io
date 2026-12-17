@@ -2,7 +2,7 @@
 title: "ADAGE: Automated Discovery of Auto-Bidding via Blueprint Graph Evolution with a Wiki Knowledge Base"
 venue: "KDD 2027"
 authors: "Binbin Zuo, Hao Zhao, Liang Wu, Shan Gu, Kaiwen Jiang, Yuanheng Zhu, Jian Zhao, Dongbin Zhao, Jian Xu, Bo Zheng"
-weight: 1
+weight: 4
 hideMeta: true
 ---
 

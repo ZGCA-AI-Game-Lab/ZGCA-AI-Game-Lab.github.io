@@ -2,7 +2,7 @@
 title: "Learning Process Rewards via Reasoning State Propagation"
 venue: "ICLR 2027"
 authors: "Kai Gan, Zi-Hao Zhou, Bo Ye, Jian Zhao, Min-Ling Zhang, Tong Wei"
-weight: 5
+weight: 3
 hideMeta: true
 ---
 

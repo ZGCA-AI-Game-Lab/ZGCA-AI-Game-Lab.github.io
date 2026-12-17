@@ -2,7 +2,7 @@
 title: "EURO: Entropic Utility–Risk Optimization under Variational Certificates for Reasoning in Diffusion Large Language Models"
 venue: "AAAI 2027"
 authors: "Xuchen Li, Yufei Kuang, Jian Zhao, Miao Fan, Le Tian, Xiao Zhou"
-weight: 2
+weight: 5
 hideMeta: true
 ---
 
