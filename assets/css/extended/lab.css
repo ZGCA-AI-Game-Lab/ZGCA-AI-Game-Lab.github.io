@@ -204,7 +204,14 @@
   background:white; border:2px solid #191b20; box-shadow:5px 5px #191b20;
   color:#191b20; text-decoration:none; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
 }
-.arcade a.contest-game:is(:hover,:focus-visible) { transform:translateY(-3px); box-shadow:5px 5px var(--game-amber); opacity:1 }
+.arcade a.contest-game:is(:hover,:focus-visible) {
+  transform:translateY(-3px); box-shadow:5px 5px var(--game-amber); opacity:1;
+  text-decoration:none;
+}
+.arcade a.contest-game:is(:hover,:focus-visible) .contest-info h3 {
+  text-decoration:underline solid var(--game-amber) 2px;
+  text-underline-offset:.18em;
+}
 .arcade .contest-game img { width:100%; aspect-ratio:16/9; object-fit:cover; margin:0; border-radius:0 }
 .contest-info,.contest-award { display:flex; align-items:center; gap:10px; padding:0 20px }
 .contest-info { justify-content:space-between; margin:18px 0 12px }
