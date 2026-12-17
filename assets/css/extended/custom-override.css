@@ -1491,13 +1491,26 @@ body:not(.dark)::after {
 }
 
 body:not(.dark):has(.cinematic-hero) {
+    isolation: isolate;
+    position: relative;
     background: #fbfbfa !important;
 }
 
-body:not(.dark):has(.cinematic-hero)::before,
-body:not(.dark):has(.cinematic-hero)::after {
-    display: none;
+/* A single frosted backdrop spans the full home page. */
+body:not(.dark):has(.cinematic-hero)::before {
+    position: absolute;
+    display: block;
+    mask-image: none;
+    opacity: 1;
+    background:
+        linear-gradient(90deg, #fbfbfaad, transparent 80%),
+        radial-gradient(ellipse at 76% 19%, rgba(242,193,82,.21), transparent 35%),
+        radial-gradient(ellipse at 86% 50%, rgba(93,124,145,.13), transparent 42%),
+        radial-gradient(ellipse at 15% 76%, rgba(242,193,82,.08), transparent 44%),
+        linear-gradient(120deg, #fbfbfa, #f7f7f5 58%, #eeeeec);
 }
+body:not(.dark):has(.cinematic-hero)::after { opacity: .012 }
+body:has(.cinematic-hero) .footer { border-top: 0 }
 
 body:not(.dark) .header {
     border-bottom-color: rgba(23, 25, 27, 0.16);
@@ -1525,22 +1538,12 @@ body:not(.dark) .network-links .theme-toggle:focus-visible {
 }
 
 body:not(.dark) .cinematic-hero {
-    background: #fbfbfa;
-    border-bottom-color: rgba(23, 25, 27, 0.16);
+    background: transparent;
+    border-bottom: 0;
 }
 
-body:not(.dark) .cinematic-world {
-    background:
-        radial-gradient(circle at 78% 46%, rgba(242, 193, 82, 0.22), transparent 25%),
-        radial-gradient(circle at 86% 68%, rgba(93, 124, 145, 0.11), transparent 30%),
-        linear-gradient(120deg, #fbfbfa 0%, #f7f7f5 58%, #eeeeec 100%);
-}
-
-body:not(.dark) .cinematic-vignette {
-    background:
-        linear-gradient(90deg, rgba(251, 251, 250, 0.97) 0%, rgba(251, 251, 250, 0.86) 34%, rgba(251, 251, 250, 0.32) 58%, rgba(251, 251, 250, 0.08) 100%),
-        linear-gradient(0deg, rgba(251, 251, 250, 0.5), transparent 44%);
-}
+body:not(.dark) .cinematic-world,
+body:not(.dark) .cinematic-vignette { display: none }
 
 body:not(.dark) .hero-copy h1,
 body:not(.dark) .hero-subtitle,
